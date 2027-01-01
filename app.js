@@ -88,7 +88,7 @@ async function translate() {
   } catch (error) {
     if (pending !== request) return;
     if (request.signal.aborted) notify('Translation timed out. Please try again.');
-    else if (error instanceof TypeError) notify('Translation connection failed. Check your internet connection or use Start Lingua.cmd.');
+    else if (error instanceof TypeError) notify('Translation connection failed. Check your internet connection and try again.');
     else notify(error.message);
   } finally {
     clearTimeout(timer);

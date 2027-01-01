@@ -12,9 +12,13 @@ Use the arrows to reverse the language pair. After a translation, this also swap
 
 ## Translation service
 
-Translation requires internet access. The app sends submitted text to Google Translate, either through the local server or directly from the browser. It uses an unofficial, keyless web endpoint that can change or rate-limit requests. Avoid submitting confidential text. Translation quality and formality can vary.
+Translation requires internet access. The app sends submitted text to Google Translate through the Vercel function, the local server, or directly from the browser when opening the HTML file. It uses an unofficial, keyless web endpoint that can change or rate-limit requests. Avoid submitting confidential text. Translation quality and formality can vary.
 
 The client sends the entire passage in one request for context. For Hindi, the app corrects a common mismatch between the formal subject आप and the progressive verb ending. Editing the input or changing the language cancels the active request. Requests time out after 30 seconds.
+
+## Vercel
+
+Import the repository root as an Other project. The included Vercel configuration runs `node build.js` to copy the frontend into `dist` and serves the translation handler at `/api/translate`. No environment variables are required.
 
 ## Testing
 
