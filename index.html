@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lingua · Text Translator</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="translate.js" defer></script>
+  <script src="languages.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 4v5h5M3.6 9a9 9 0 1 1 .4 7M12 7v5l3 2"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9.1 9.1 0 0 1 11 3a9.1 9.1 0 1 0 10 10Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4m5 12H4l4 4"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" fill="currentColor" rx="2"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4.5A2 2 0 0 0 13.5 2.5h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2H5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="sparkle" viewBox="0 0 24 24"><path d="M10 4c1 6.5 2.5 8 9 9-6.5 1-8 2.5-9 9-1-6.5-2.5-8-9-9 6.5-1 8-2.5 9-9Zm9-3v6m-3-3h6"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2c2.5 2 5 3 8 3v6q0 7-8 11-8-4-8-11V5q4 0 8-3Z"/><path d="m8.5 12 2.3 2.3L16 9"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img src="assets/logo.svg" alt="" width="43" height="40">Lingua</div>
+      <nav aria-label="Utilities">
+        <button id="open-history"><svg><use href="#history"/></svg>History</button>
+        <span class="divider"></span>
+        <button class="icon" id="theme" aria-label="Use dark theme" title="Use dark theme"><svg><use href="#moon"/></svg></button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <h1>Text Translator</h1>
+        <p>Translate text instantly across 50+ languages.</p>
+      </div>
+      <img class="flight" src="assets/flight.svg" alt="">
+    </section>
+    <section class="translator" aria-label="Translator">
+      <div class="panel source">
+        <div class="langbar">
+          <button id="from" class="language" aria-haspopup="dialog">
+            <img alt="" class="flag"><span></span><svg><use href="#chevron"/></svg>
+          </button>
+        </div>
+        <div class="editor">
+          <textarea aria-label="Text to translate" id="input" dir="auto" spellcheck="true" placeholder="Enter text to translate..."></textarea>
+          <button class="icon" id="clear" aria-label="Clear text" title="Clear text" hidden><svg><use href="#x"/></svg></button>
+        </div>
+        <div class="tools">
+          <button class="icon listen" aria-label="Listen to original" title="Listen to original" disabled><svg><use href="#sound"/></svg></button>
+          <button class="icon clipboard" aria-label="Copy original" title="Copy original" disabled><svg><use href="#copy"/></svg></button>
+          <span id="count" class="end">0 / 1,000</span>
+        </div>
+      </div>
+      <button id="switch" class="icon" aria-label="Swap languages" title="Swap languages"><svg><use href="#swap"/></svg></button>
+      <div class="panel target">
+        <div class="langbar">
+          <button id="to" class="language" aria-haspopup="dialog">
+            <img alt="" class="flag"><span></span><svg><use href="#chevron"/></svg>
+          </button>
+        </div>
+        <div class="editor">
+          <div id="output" dir="auto" role="status" aria-label="Translated text" tabindex="0"></div>
+          <span id="placeholder">Translation</span>
+        </div>
+        <div class="tools">
+          <button class="icon listen" aria-label="Listen to translation" title="Listen to translation" disabled><svg><use href="#sound"/></svg></button>
+          <button class="icon clipboard" aria-label="Copy translation" title="Copy translation" disabled><svg><use href="#copy"/></svg></button>
+          <button class="icon end" id="expand-output" aria-label="Expand translation" title="Expand translation" disabled><svg><use href="#expand"/></svg></button>
+        </div>
+      </div>
+      <div class="actions">
+        <span class="shortcut"><kbd id="modifier">Ctrl</kbd> + <kbd>Enter</kbd> <span>to translate</span></span>
+        <button id="translate">Translate <svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section class="examples" aria-label="Example phrases">
+      <h2><svg><use href="#sparkle"/></svg>Try an example</h2>
+      <div id="phrases"></div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Powered by <a href="https://translate.google.com/" target="_blank" rel="noopener noreferrer">Google Translate</a></span>
+    <button id="privacy"><svg><use href="#shield"/></svg>Privacy</button>
+  </footer>
+  <dialog id="languages" aria-labelledby="language-title">
+    <div class="dialog-heading">
+      <h2 id="language-title"></h2>
+      <button class="icon close" aria-label="Close"><svg><use href="#x"/></svg></button>
+    </div>
+    <label class="search"><svg><use href="#search"/></svg><input type="search" id="filter" aria-label="Search languages" placeholder="Search languages" autofocus autocomplete="off"></label>
+    <div id="options"></div>
+  </dialog>
+  <dialog id="details" aria-labelledby="detail-title">
+    <div class="dialog-heading">
+      <h2 id="detail-title"></h2>
+      <button class="icon close" aria-label="Close"><svg><use href="#x"/></svg></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>
